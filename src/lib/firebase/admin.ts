@@ -12,3 +12,4 @@ export const adminConfigured = Boolean(adminApp);
 export const adminAuth = adminApp ? getAuth(adminApp) : null;
 export const adminDb = adminApp ? getFirestore(adminApp) : null;
 
+

@@ -1,6 +1,6 @@
-# Team Raagyatra Website Starter
+﻿# Raag Yatra Website Starter
 
-A cinematic Next.js + TypeScript starter for Team Raagyatra's music-band portfolio and promotion website.
+A cinematic Next.js + TypeScript starter for Raag Yatra's music-band portfolio and promotion website.
 
 ## Included
 - Responsive dark/cinematic brand direction
@@ -73,3 +73,4 @@ npm run build
 
 ## Design direction
 Deep black `#101014`, charcoal `#1C1C25`, warm gold `#E9A23B`, ivory `#F4EDE1`.
+
