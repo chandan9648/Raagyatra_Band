@@ -12,11 +12,12 @@ export default function HeroRippleImage() {
   const moveYRef = useRef<((value: number) => void) | null>(null);
 
   useEffect(() => {
+    const pointer = pointerRef.current;
     const updateMaskPosition = () => {
       const element = rippleRef.current;
       if (!element) return;
-      element.style.setProperty("--ripple-x", `${pointerRef.current.x}px`);
-      element.style.setProperty("--ripple-y", `${pointerRef.current.y}px`);
+      element.style.setProperty("--ripple-x", `${pointer.x}px`);
+      element.style.setProperty("--ripple-y", `${pointer.y}px`);
     };
     moveXRef.current = gsap.quickTo(pointer, "x", { duration: 0.055, ease: "power3.out", onUpdate: updateMaskPosition });
     moveYRef.current = gsap.quickTo(pointer, "y", { duration: 0.055, ease: "power3.out", onUpdate: updateMaskPosition });
@@ -33,8 +34,15 @@ export default function HeroRippleImage() {
     const element = rippleRef.current;
     if (!element) return;
     const bounds = event.currentTarget.getBoundingClientRect();
-    element.style.setProperty("--ripple-x", `${event.clientX - bounds.left}px`);
-    element.style.setProperty("--ripple-y", `${event.clientY - bounds.top}px`);
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    if (moveXRef.current && moveYRef.current) {
+      moveXRef.current(x);
+      moveYRef.current(y);
+    } else {
+      element.style.setProperty("--ripple-x", `${x}px`);
+      element.style.setProperty("--ripple-y", `${y}px`);
+    }
   }
 
   function rippleIn(event: PointerEvent<HTMLDivElement>) {
