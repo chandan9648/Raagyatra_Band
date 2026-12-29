@@ -1,4 +1,27 @@
 ﻿import Link from "next/link";
+import type { Metadata } from "next";
+const seo: Record<string, { title: string; description: string; keywords: string[] }> = {
+  about: { title: "About the Band", description: "Discover the story, approach, and shared musical journey behind Raag Yatra Band.", keywords: ["about Raag Yatra Band", "live music collective", "music band story"] },
+  artists: { title: "Artists", description: "Meet the musicians and performers of Raag Yatra Band. Artist profiles and verified biographies are being added.", keywords: ["Raag Yatra artists", "band musicians", "live performers"] },
+  performances: { title: "Performances", description: "Explore live performance highlights from Raag Yatra Band and enquire about music for your event.", keywords: ["Raag Yatra performances", "live music performance", "event band"] },
+  media: { title: "Music and Videos", description: "Watch live sessions and explore music and video highlights from Raag Yatra Band.", keywords: ["Raag Yatra music", "live band videos", "music performances"] },
+  achievements: { title: "Achievements", description: "Follow the milestones and verified achievements in the Raag Yatra Band journey.", keywords: ["Raag Yatra achievements", "band milestones", "music band recognition"] },
+  privacy: { title: "Privacy Policy", description: "Read how Raag Yatra handles information shared through WhatsApp booking inquiries.", keywords: ["Raag Yatra privacy policy"] },
+  terms: { title: "Terms and Conditions", description: "Read the terms for using the Raag Yatra Band website and making booking inquiries.", keywords: ["Raag Yatra website terms"] },
+};
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const data = seo[slug];
+  if (!data) return { title: "Page not found", robots: { index: false, follow: false } };
+  return {
+    title: data.title,
+    description: data.description,
+    keywords: data.keywords,
+    alternates: process.env.NEXT_PUBLIC_SITE_URL ? { canonical: `/${slug}` } : undefined,
+    openGraph: { title: data.title, description: data.description, type: "website" },
+    twitter: { card: "summary_large_image", title: data.title, description: data.description },
+  };
+}
 import { ArrowUpRight, CalendarDays, Guitar, Images, MapPin, Music2, PlayCircle, Users } from "lucide-react";
 import WhatsAppButton from "@/components/WhatsAppButton";
 const pages: Record<string,{eyebrow:string;title:string;desc:string;tag:string;items:{title:string;text:string;icon?:typeof Users}[]}>={
@@ -11,5 +34,7 @@ const pages: Record<string,{eyebrow:string;title:string;desc:string;tag:string;i
 };
 export default async function ContentPage({params}:{params:Promise<{slug:string}>}){const {slug}=await params;if(slug==="privacy"||slug==="terms")return <LegalPage kind={slug}/>;const data=pages[slug];if(!data)return <section className="inner-hero"><div className="container"><div className="eyebrow">404 / NOT FOUND</div><h1>This page wandered<br/><em>off the stage.</em></h1><Link className="btn btn-primary" href="/">Back to the homepage <ArrowUpRight size={17}/></Link></div></section>;return <><section className="inner-hero"><div className="inner-hero-photo"/><div className="container inner-hero-content"><div className="eyebrow">{data.eyebrow}</div><h1>{data.title}</h1><p>{data.desc}</p><div className="inner-hero-foot"><span>RAAG YATRA / {slug.toUpperCase()}</span><span>01 — 03</span></div></div></section><section className="section inner-content"><div className="container"><div className="eyebrow">{data.tag}</div><div className="inner-card-grid">{data.items.map((it,i)=>{const Icon=it.icon||Music2;return <article className="inner-card" key={it.title}><div className="inner-card-top"><span>0{i+1}</span><Icon size={21} strokeWidth={1.6}/></div><h2>{it.title}</h2><p>{it.text}</p></article>})}</div><div className="inner-end"><p className="muted">Have a question or an event in mind?</p><WhatsAppButton label="Talk with the team"/></div></div></section></>}
 function LegalPage({kind}:{kind:"privacy"|"terms"}){const privacy=kind==="privacy";return <section className="inner-hero legal-page"><div className="container"><div className="eyebrow">RAAG YATRA / {privacy?"PRIVACY":"TERMS"}</div><h1>{privacy?"Privacy policy.":"Terms & conditions."}</h1><p>Last updated: December 2026</p><div className="legal-copy"><h2>{privacy?"Information you share":"Website use"}</h2><p>{privacy?"When you contact Raag Yatra through WhatsApp, the information you choose to send is handled by WhatsApp and the team to respond to your inquiry. This website does not currently provide account registration or payment processing.":"This website shares information about Raag Yatra and provides a way to make booking inquiries. Content is provided for general information and may be updated as the team’s activities change."}</p><h2>{privacy?"Cookies and analytics":"Bookings and availability"}</h2><p>{privacy?"This website does not currently use analytics or advertising cookies. If that changes, this policy should be updated to describe the services and choices available.":"A booking is not confirmed through this website. Availability, performance details and any booking terms are agreed directly with Raag Yatra."}</p><h2>Contact</h2><p>For questions about this page, use the official Raag Yatra contact channel.</p><Link className="text-link" href="/contact">Contact the team <ArrowUpRight size={16}/></Link></div></div></section>}
+
+
 
 
