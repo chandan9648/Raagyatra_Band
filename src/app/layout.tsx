@@ -1,7 +1,9 @@
 ﻿import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 import Header from "@/components/Header";
+import LenisProvider from "@/components/LenisProvider";
 import Footer from "@/components/Footer";
 import { MessageCircle } from "lucide-react";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
@@ -18,7 +20,9 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className={`${display.variable} ${sans.variable}`}><Header /><main>{children}</main><Footer /><a className="floating-wa" href={getWhatsAppUrl()} target="_blank" rel="noreferrer" aria-label="Contact Team Raagyatra on WhatsApp"><MessageCircle size={22} strokeWidth={1.8} /></a></body></html>;
+  return <html lang="en"><body className={`${display.variable} ${sans.variable}`}><LenisProvider><Header /><main>{children}</main><Footer /><a className="floating-wa" href={getWhatsAppUrl()} target="_blank" rel="noreferrer" aria-label="Contact Team Raagyatra on WhatsApp"><MessageCircle size={22} strokeWidth={1.8} /></a></LenisProvider></body></html>;
 }
+
+
 
 
